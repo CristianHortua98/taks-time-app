@@ -1,0 +1,22 @@
+<div class="card bg-base-100 shadow-md">
+    <div class="card-body">
+        <div class="grid grid-cols-2">
+            <div>
+                <p class="text-2xl font-bold">List Users</p>
+            </div>
+            <div class="flex items-center justify-end space-x-2">
+                <button class="btn btn-success text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M15 14c-2.67 0-8 1.33-8 4v2h16v-2c0-2.67-5.33-4-8-4m-9-4V7H4v3H1v2h3v3h2v-3h3v-2m6 2a4 4 0 0 0 4-4a4 4 0 0 0-4-4a4 4 0 0 0-4 4a4 4 0 0 0 4 4"/>
+                    </svg>
+                    Add User
+                </button>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3">
+            <div class="overflow-x-auto rounded-box border border-base-content/5 bg-base-100">
+                <users-table [users]="usersResource.value()?.users ?? []"></users-table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+<div class="card bg-base-100 shadow-lg">
+    <div class="card-body">
+        <h2 class="card-title">Report User: {{ userDetail()?.fullname }}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            @for (userProject of userDetail()?.userProjects; track userProject.id) {
+
+                <div class="card bg-base-100 shadow-lg h-fit">
+                    <div class="card-body p-4">
+
+                        <h2 class="card-title"> {{ userProject.project.name }} - Rate: <div class="badge badge-dash badge-info">{{ userProject.rate.description }}</div> - <div class="badge badge-dash badge-success">$ {{ userProject.rate.price }} / Hora</div></h2>
+
+                        <p class="h-20">{{ userProject.project.description }}</p>
+
+                        <ul class="list bg-base-100 rounded-box shadow-md">
+                        @for (task of userDetail()?.tasks; track task.id) {
+                            @if (userProject.project.id === task.project.id) {
+                                <li class="list-row">
+                                    <div>
+                                        <img class="size-10 rounded-box" src="https://cdn-icons-png.flaticon.com/512/4345/4345800.png"/>
+                                    </div>
+
+                                    <div>
+                                        <div class="text-xs uppercase font-semibold opacity-60">
+                                            User Assigned: {{ task.user_assigned.fullname }}
+                                        </div>
+                                        <div class="text-xl">{{ task.description }}</div>
+                                    </div>
+
+                                    @if (task.status === 'PENDING') {
+                                        <div class="badge badge-soft badge-warning mt-2">PENDING</div>
+                                        <input type="checkbox" class="checkbox checkbox-success mt-2"/>
+                                    } @else {
+                                        <div class="badge badge-soft badge-success mt-2">COMPLETED</div>
+                                        <input type="checkbox" checked class="checkbox checkbox-success mt-2"/>
+                                    }
+                                </li>
+                            }
+                        }
+                        </ul>
+
+                    </div>
+                </div>
+
+            }
+
+        </div>
+    </div>
+</div>
